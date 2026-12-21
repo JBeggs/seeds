@@ -102,7 +102,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      <div className="fixed top-6 right-6 z-[2147483647] flex flex-col items-end pointer-events-none gap-3 w-full max-w-sm">
+      <div className="fixed left-4 right-4 top-4 z-[2147483647] flex flex-col items-stretch pointer-events-none gap-3 sm:left-auto sm:right-6 sm:top-6 sm:w-full sm:max-w-sm sm:items-end">
         {toasts.map((toast) => (
           <div 
             key={toast.id} 

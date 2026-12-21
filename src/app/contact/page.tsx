@@ -1,6 +1,6 @@
 import { serverNewsApi } from '@/lib/api-server'
 import { resolvePublicContactEmail } from '@/lib/platform-contact-email'
-import { STOREFRONT_CONTACT } from '@/lib/storefront-copy'
+import { normalizePublicContact } from '@/lib/contact-normalization'
 import ContactForm from './ContactForm'
 import PageHero from '@/components/hero/PageHero'
 
@@ -32,21 +32,17 @@ async function getContactData() {
       }
     }
     return {
-      contact: {
+      contact: normalizePublicContact({
         email: resolvePublicContactEmail(settingsMap.contact_email || '', settingsMap),
         phone: settingsMap.contact_phone || '',
         address: settingsMap.contact_address || '',
-      },
+      }),
       businessHours: hoursFormatted,
     }
   } catch (error) {
     console.error('Error fetching contact data:', error)
     return {
-      contact: {
-        email: STOREFRONT_CONTACT.email,
-        phone: STOREFRONT_CONTACT.phoneFooter,
-        address: STOREFRONT_CONTACT.collectionAddress,
-      },
+      contact: normalizePublicContact({}),
       businessHours: {},
     }
   }

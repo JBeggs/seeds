@@ -11,7 +11,7 @@ import { ArrowLeft, CreditCard, Truck, Shield, Lock, MapPin, Package } from 'luc
 import { getCartItemImages, isCourierGuyCartItem, normalizeCartResponse } from '@/lib/cart-utils'
 import { getProductCardImages, IMAGE_DIM } from '@/lib/image-utils'
 import { PudoLocationSelector, type PudoLocation } from '@/components/checkout/PudoLocationSelector'
-import { isBelowYocoMinimumOrderTotal } from '@/lib/checkout-yoco'
+import { isBelowYocoMinimumOrderTotal, YOCO_MINIMUM_ORDER_TOTAL_ZAR } from '@/lib/checkout-yoco'
 
 type DeliveryMethod = 'standard' | 'express' | 'pudo'
 
@@ -83,6 +83,7 @@ export default function CheckoutPage() {
         : Number(dynamicRates[deliveryMethod] || 0)
   const courierShippingForDisplay = hasCourierGuyItems && addressChecked ? courierShipping : 0
   const displayTotal = Number(cart?.subtotal || 0) + supplierDelivery + courierShippingForDisplay
+  const belowYocoMinimum = isBelowYocoMinimumOrderTotal(displayTotal)
 
   const setDeliveryAndEnsureAllowed = (method: DeliveryMethod) => {
     if ((method === 'standard' || method === 'express' || method === 'pudo') && !hasCourierGuyItems) return
@@ -686,7 +687,7 @@ export default function CheckoutPage() {
                       type="button"
                       onClick={checkAddressAndQuote}
                       disabled={quoteLoading || processing}
-                      className="btn btn-secondary"
+                      className="btn btn-secondary min-h-11"
                       data-cy="checkout-check-address"
                     >
                       {quoteLoading ? 'Checking address...' : 'Check address'}
@@ -963,12 +964,28 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Payment Button - hidden until address check completed */}
+                {addressChecked && belowYocoMinimum ? (
+                  <div
+                    className="mt-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-left"
+                    role="alert"
+                    data-cy="checkout-minimum-warning"
+                  >
+                    <p className="text-sm font-medium text-amber-900">
+                      Order total must be at least R{YOCO_MINIMUM_ORDER_TOTAL_ZAR.toFixed(2)} to pay online
+                      with Yoco.
+                    </p>
+                    <p className="text-xs text-amber-800 mt-1">
+                      Add more seed packs to your cart, then return here to checkout.
+                    </p>
+                  </div>
+                ) : null}
+
                 {addressChecked ? (
                   <button
                     type="submit"
                     data-cy="checkout-submit"
-                    disabled={processing || gumtreeDeliveryBlocked}
-                    className="btn btn-primary w-full mt-6 py-3"
+                    disabled={processing || gumtreeDeliveryBlocked || belowYocoMinimum}
+                    className="btn btn-primary w-full mt-6 py-3 min-h-11 inline-flex items-center justify-center"
                   >
                     <CreditCard className="w-5 h-5 mr-2" />
                     {processing ? 'Processing...' : 'Pay with Yoco'}

@@ -5,6 +5,7 @@ import { Clock, Sparkles, Heart, Leaf, TrendingUp, Zap, Package } from 'lucide-r
 import { getCompany } from '@/lib/company'
 import { unwrapEcommerceProductList } from '@/lib/ecommerce-list'
 import PageHero from '@/components/hero/PageHero'
+import { ABOUT_COPY } from '@/lib/storefront-copy'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,7 +57,7 @@ export default async function AboutPage() {
               Our Story
             </h1>
             <p className="text-xl text-on-dark-muted">
-              Honest varieties, clear pack sizes, and growing notes you can trust — season by season.
+              Seed packs for South African gardens — delivered nationwide with collection in Broederstroom.
             </p>
           </div>
         </div>
@@ -69,16 +70,7 @@ export default async function AboutPage() {
               <div className="article-content" dangerouslySetInnerHTML={{ __html: aboutArticle.content }} />
             ) : (
               <div className="prose prose-lg max-w-none">
-                <p className="text-lg text-text-light leading-relaxed mb-6">
-                  {companyName} brings together vegetables, herbs, flowers, and regional favourites for home
-                  gardeners, market plots, and seed savers. Listings stay tied to live catalog data so pack
-                  sizes, tags (heirloom, open-pollinated, hybrid), and compliance notes come from the
-                  retailer — not hardcoded theme copy.
-                </p>
-                <p className="text-lg text-text-light leading-relaxed">
-                  When sowing windows or import notices apply, they should appear from product attributes or
-                  site settings for your region, so you always see what the business intends to publish.
-                </p>
+                <p className="text-lg text-text-light leading-relaxed">{ABOUT_COPY}</p>
               </div>
             )}
           </div>

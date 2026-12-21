@@ -942,6 +942,12 @@ export const ecommerceApi = {
     /** Customer orders (current user only). Use for profile / non-business flow. */
     myOrders: () => apiClient.get<{ success?: boolean; data?: unknown[] }>('/v1/orders/my-orders/'),
     get: (id: string) => apiClient.get(`/v1/orders/${id}/`),
+    getByNumber: (orderNumber: string, options?: { sync_payment?: boolean }) => {
+      const params =
+        options?.sync_payment === true ? { sync_payment: '1' } : undefined
+      const encoded = encodeURIComponent(orderNumber)
+      return apiClient.get(`/v1/orders/number/${encoded}/`, params)
+    },
     create: (data: Record<string, unknown>) => apiClient.post('/v1/orders/', data),
     update: (id: string, data: Record<string, unknown>) => apiClient.patch(`/v1/orders/${id}/`, data),
     updateStatus: (id: string, data: { status: string; notes?: string }) =>
@@ -1000,13 +1006,23 @@ export const ecommerceApi = {
 
   // Yoco payment integration (backend: POST /v1/yoco/orders/{orderId}/yoco-checkout/)
   payments: {
-    createCheckout: (orderId: string, options?: { successUrl?: string; cancelUrl?: string }) => {
-      const base = typeof window !== 'undefined' ? window.location.origin : ''
-      const successUrl = options?.successUrl ?? `${base}/checkout/success`
+    createCheckout: (
+      orderId: string,
+      options?: { successUrl?: string; cancelUrl?: string; failureUrl?: string; orderNumber?: string },
+    ) => {
+      const base =
+        typeof window !== 'undefined' ? window.location.origin.replace(/\/$/, '') : ''
+      const successUrl =
+        options?.successUrl ??
+        (options?.orderNumber
+          ? `${base}/checkout/success?orderId=${encodeURIComponent(options.orderNumber)}`
+          : `${base}/checkout/success`)
       const cancelUrl = options?.cancelUrl ?? `${base}/checkout`
+      const failureUrl = options?.failureUrl ?? `${base}/checkout`
       return apiClient.post(`/v1/yoco/orders/${orderId}/yoco-checkout/`, {
         successUrl,
         cancelUrl,
+        failureUrl,
       })
     },
     verifyPayment: (checkoutId: string) =>

@@ -220,7 +220,21 @@ describe('apiClient', () => {
       const body = JSON.parse((call[1] as RequestInit).body as string)
       expect(body.successUrl).toBe(`${origin}/checkout/success`)
       expect(body.cancelUrl).toBe(`${origin}/checkout`)
+      expect(body.failureUrl).toBe(`${origin}/checkout`)
       expect((result as { data?: { redirectUrl?: string } })?.data?.redirectUrl).toBe(redirectUrl)
+    })
+
+    it('appends orderId to default successUrl when orderNumber is provided', async () => {
+      const fetchMock = vi.fn().mockResolvedValue(createMockResponse({ success: true, data: {} }))
+      vi.stubGlobal('fetch', fetchMock)
+      await authApi.login('u', 'p')
+
+      const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000'
+      await ecommerceApi.payments.createCheckout('ord-99', { orderNumber: 'SEED-42' })
+
+      const call = fetchMock.mock.calls.find((c: [string]) => c[0].includes('yoco-checkout'))
+      const body = JSON.parse((call![1] as RequestInit).body as string)
+      expect(body.successUrl).toBe(`${origin}/checkout/success?orderId=SEED-42`)
     })
 
     it('accepts custom successUrl and cancelUrl options', async () => {

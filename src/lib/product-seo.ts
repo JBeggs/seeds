@@ -1,6 +1,7 @@
 import type { Product } from '@/lib/types'
 import { getProductBundleImages } from '@/lib/image-utils'
 import { absoluteProxyMediaUrl } from '@/lib/media-proxy'
+import { resolvePublicSiteUrl } from '@/lib/site-url'
 
 type ProductSeoInput = Pick<
   Product,
@@ -40,16 +41,8 @@ function sameOriginOgImageUrl(directImageUrl: string): string {
 }
 
 /** Public site origin (https, no trailing slash). Used for absolute OG URLs and optional og:url. */
-export function publicSiteOrigin(): string | null {
-  let raw = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/$/, '')
-  if (!raw && process.env.VERCEL_URL) {
-    raw = process.env.VERCEL_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')
-  }
-  if (!raw) return null
-  if (!/^https?:\/\//i.test(raw)) {
-    raw = `https://${raw}`
-  }
-  return raw.replace(/\/$/, '')
+export function publicSiteOrigin(): string {
+  return resolvePublicSiteUrl()
 }
 
 /** Gallery placeholder only — pathname match avoids false positives on long URLs. */
@@ -64,11 +57,7 @@ function isGalleryPlaceholderUrl(url: string): boolean {
 }
 
 function fallbackOgImageUrl(): string {
-  const site = publicSiteOrigin()
-  if (site) {
-    return `${site}/api/og-default`
-  }
-  return `${backendOriginForMedia()}/og-image.jpg`
+  return `${publicSiteOrigin()}/api/og-default`
 }
 
 /**
@@ -83,9 +72,8 @@ function absolutizeProductImageForOg(url: string): string {
   if (u.startsWith('/media/')) {
     return `${backend}${u}`
   }
-  const site = publicSiteOrigin()
-  if (u.startsWith('/') && site) {
-    return `${site}${u}`
+  if (u.startsWith('/')) {
+    return `${publicSiteOrigin()}${u}`
   }
   if (u.startsWith('/')) {
     return `${backend}${u}`

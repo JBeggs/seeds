@@ -11,6 +11,7 @@ import { ArrowLeft, CreditCard, Truck, Shield, Lock, MapPin, Package } from 'luc
 import { getCartItemImages, isCourierGuyCartItem, normalizeCartResponse } from '@/lib/cart-utils'
 import { getProductCardImages, IMAGE_DIM } from '@/lib/image-utils'
 import { PudoLocationSelector, type PudoLocation } from '@/components/checkout/PudoLocationSelector'
+import { isBelowYocoMinimumOrderTotal } from '@/lib/checkout-yoco'
 
 type DeliveryMethod = 'standard' | 'express' | 'pudo'
 
@@ -394,6 +395,11 @@ export default function CheckoutPage() {
       return
     }
 
+    if (isBelowYocoMinimumOrderTotal(displayTotal)) {
+      showError('The order total must be at least R2.00 before you can pay online.')
+      return
+    }
+
     setProcessing(true)
 
     try {
@@ -465,12 +471,19 @@ export default function CheckoutPage() {
       const order = orderResponse?.data ?? orderResponse
 
       const orderId = order?.id
+      const orderNumber = String(order?.order_number ?? order?.orderNumber ?? '').trim()
       if (!orderId) {
         showError('Invalid order response')
         return
       }
+      if (!orderNumber) {
+        showError('Invalid order number in response')
+        return
+      }
 
-      const checkoutResponse = await ecommerceApi.payments.createCheckout(orderId) as any
+      const checkoutResponse = await ecommerceApi.payments.createCheckout(orderId, {
+        orderNumber,
+      }) as any
       const res = checkoutResponse?.data ?? checkoutResponse
       const redirectUrl = res?.data?.redirectUrl ?? res?.redirectUrl
 

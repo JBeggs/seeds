@@ -3,6 +3,8 @@
  * Do not use next/image — PythonAnywhere origins 504 through the optimizer.
  */
 
+import { resolvePublicSiteUrl } from './site-url'
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://3pillars.pythonanywhere.com/api'
 
 export function getBackendMediaHostname(): string {
@@ -23,14 +25,8 @@ export function getBackendOrigin(): string {
 }
 
 /** Public storefront origin (https, no trailing slash). */
-export function getPublicSiteOrigin(): string | null {
-  let raw = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/$/, '')
-  if (!raw && process.env.VERCEL_URL) {
-    raw = process.env.VERCEL_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')
-  }
-  if (!raw) return null
-  if (!/^https?:\/\//i.test(raw)) raw = `https://${raw}`
-  return raw.replace(/\/$/, '')
+export function getPublicSiteOrigin(): string {
+  return resolvePublicSiteUrl()
 }
 
 /** Validate upstream media URL for proxy routes (open-redirect safe). */
@@ -86,7 +82,6 @@ export function absoluteProxyMediaUrl(absoluteUrl: string): string {
   const relative = proxyMediaUrl(absoluteUrl)
   if (!relative.startsWith('/api/media')) return relative
   const site = getPublicSiteOrigin()
-  if (!site) return absoluteUrl
   return `${site.replace(/\/$/, '')}${relative}`
 }
 

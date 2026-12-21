@@ -1,5 +1,6 @@
 import { serverNewsApi } from '@/lib/api-server'
 import { resolvePublicContactEmail } from '@/lib/platform-contact-email'
+import { STOREFRONT_CONTACT } from '@/lib/storefront-copy'
 import ContactForm from './ContactForm'
 import PageHero from '@/components/hero/PageHero'
 
@@ -41,7 +42,11 @@ async function getContactData() {
   } catch (error) {
     console.error('Error fetching contact data:', error)
     return {
-      contact: { email: '', phone: '', address: '' },
+      contact: {
+        email: STOREFRONT_CONTACT.email,
+        phone: STOREFRONT_CONTACT.phoneFooter,
+        address: STOREFRONT_CONTACT.collectionAddress,
+      },
       businessHours: {},
     }
   }

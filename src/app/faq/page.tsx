@@ -1,22 +1,14 @@
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { getCompany } from '@/lib/company'
+import { DELIVERY_FAQ_ITEMS } from '@/lib/storefront-copy'
 
 function buildFaqs(companyName: string) {
   return [
+    ...DELIVERY_FAQ_ITEMS,
     {
       question: 'How do pack sizes and seed counts work?',
       answer:
         'Each listing shows the quantity you receive (packets, grams, or approximate seed counts) from the product data in our catalog. If something is unclear, contact us before you order.',
-    },
-    {
-      question: 'Do you ship seeds across South Africa?',
-      answer:
-        'We ship within South Africa. Delivery times depend on courier selection and region. Tracking is provided when available. Regional import or phytosanitary notices, when required, appear on product or policy pages from your retailer’s settings — not hardcoded here.',
-    },
-    {
-      question: 'What payment methods do you accept?',
-      answer:
-        'We accept major credit and debit cards through our secure payment gateway (e.g. Yoco where configured). Transactions are encrypted.',
     },
     {
       question: 'Can I return unopened packets?',
@@ -27,11 +19,6 @@ function buildFaqs(companyName: string) {
       question: 'How should I store seeds?',
       answer:
         'Keep packets cool, dry, and out of direct sunlight until sowing. For long-term storage, airtight containers with silica gel can help; follow any variety-specific guidance in the listing description.',
-    },
-    {
-      question: 'Are heirlooms, hybrids, and open-pollinated varieties labelled correctly?',
-      answer:
-        'Variety types should match tags and descriptions from the catalog. When in doubt, ask the retailer before planting — classifications are theirs to maintain.',
     },
     {
       question: `Can I wholesale or buy in bulk from ${companyName}?`,
@@ -53,7 +40,7 @@ export default async function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-lg text-green-100">
-            Find answers to common questions about shopping with us
+            Delivery, collection, payments, and shopping with Seeds
           </p>
         </div>
       </section>
@@ -64,7 +51,7 @@ export default async function FAQPage() {
           <div className="space-y-4">
             {faqs.map((faq, index) => (
               <details key={index} className="card group">
-                <summary className="p-6 cursor-pointer list-none flex items-center justify-between">
+                <summary className="p-6 cursor-pointer list-none flex items-center justify-between min-h-11">
                   <h3 className="font-semibold text-text pr-4">{faq.question}</h3>
                   <ChevronDown className="w-5 h-5 text-text-muted flex-shrink-0 group-open:hidden" />
                   <ChevronUp className="w-5 h-5 text-text-muted flex-shrink-0 hidden group-open:block" />
@@ -84,7 +71,7 @@ export default async function FAQPage() {
             <p className="text-text-muted mb-4">
               We&apos;re here to help! Reach out to our friendly team.
             </p>
-            <a href="/contact" className="btn btn-primary">
+            <a href="/contact" className="btn btn-primary min-h-11 inline-flex items-center px-6">
               Contact Us
             </a>
           </div>

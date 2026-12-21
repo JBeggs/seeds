@@ -19,6 +19,8 @@ import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner'
 import { getCompany } from '@/lib/company'
 import { resolveLocale } from '@/lib/locale'
 import { themeFontClasses } from '@/lib/theme-fonts'
+import { resolveMetadataBaseUrl } from '@/lib/site-url'
+import { SITE_SEO } from '@/lib/storefront-copy'
 
 
 /** Default Greenhouse — `--color-bg` / `--color-text` (see PLAN-07-SEEDS.md) */
@@ -32,69 +34,35 @@ export const viewport: Viewport = {
   ],
 }
 
-function resolveMetadataBase(): URL | undefined {
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || '').trim()
-  if (site) {
-    try {
-      const normalized = site.endsWith('/') ? site.slice(0, -1) : site
-      return new URL(normalized)
-    } catch {
-      /* ignore */
-    }
-  }
-  if (process.env.VERCEL_URL) {
-    try {
-      const host = process.env.VERCEL_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')
-      return new URL(`https://${host}`)
-    } catch {
-      return undefined
-    }
-  }
-  return undefined
-}
-
 export async function generateMetadata(): Promise<Metadata> {
-  const metadataBase = resolveMetadataBase()
-  try {
-    const company = await getCompany()
-    const title = company.tagline ? `${company.name} | ${company.tagline}` : company.name
-    return {
-      ...(metadataBase ? { metadataBase } : {}),
-      title,
-      description: company.description,
-      icons: {
-        icon: [
-          { url: '/favicon.svg', type: 'image/svg+xml' },
-          { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
-        ],
-        apple: '/apple-touch-icon.png',
-      },
-      openGraph: {
-        title,
-        description: company.description,
-        type: 'website',
-        images: company.ogImageUrl ? [{ url: company.ogImageUrl }] : ['/api/og-default'],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title,
-        description: company.description,
-        images: [company.ogImageUrl ?? '/api/og-default'],
-      },
-    }
-  } catch {
-    return {
-      ...(metadataBase ? { metadataBase } : {}),
-      title: 'Your Store',
-      description: 'Discover our collection.',
-      icons: {
-        icon: [
-          { url: '/favicon.svg', type: 'image/svg+xml' },
-          { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
-        ],
-        apple: '/apple-touch-icon.png',
-      },
-    }
+  const metadataBase = resolveMetadataBaseUrl()
+  const ogImagePath = '/api/og-default'
+  const openGraphImages = [{ url: ogImagePath }]
+
+  return {
+    metadataBase,
+    title: SITE_SEO.title,
+    description: SITE_SEO.description,
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
+    openGraph: {
+      title: SITE_SEO.openGraph.title,
+      description: SITE_SEO.openGraph.description,
+      type: SITE_SEO.openGraph.type,
+      locale: SITE_SEO.openGraph.locale,
+      images: openGraphImages,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: SITE_SEO.openGraph.title,
+      description: SITE_SEO.openGraph.description,
+      images: [ogImagePath],
+    },
   }
 }
 

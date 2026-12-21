@@ -14,6 +14,11 @@ import { getCompany, type Company } from '@/lib/company'
 import { unwrapEcommerceList, unwrapEcommerceProductList } from '@/lib/ecommerce-list'
 import { categoryViewAllHref, homeCategoryProductListParams } from '@/lib/home-category-shelves'
 import PageHero from '@/components/hero/PageHero'
+import {
+  categoryIntroCopy,
+  HOME_HERO_COPY,
+  HOME_TRUST_STRIP,
+} from '@/lib/storefront-copy'
 
 export const dynamic = 'force-dynamic'
 
@@ -125,34 +130,30 @@ function DefaultHomeHero({ company }: { company: Company }) {
         <div className="absolute inset-0 hero-gradient-overlay" aria-hidden />
       </div>
 
-      <div className="relative container-wide py-24 md:py-32 text-on-dark w-full">
+      <div className="relative container-wide py-20 md:py-28 text-on-dark w-full">
         <div className="max-w-2xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-4">
-            {company.name}
-          </h1>
-          {company.tagline && (
-            <p className="text-base md:text-lg uppercase tracking-[0.25em] text-on-dark-muted mb-6">
-              {company.tagline}
-            </p>
-          )}
-          <p className="text-lg md:text-xl text-on-dark-muted mb-8 max-w-xl">
-            {company.description?.trim()
-              ? company.description
-              : 'Seeds for the season ahead — browse varieties, sowing guides, and restocks as your retailer publishes them.'}
+          <p className="text-sm md:text-base uppercase tracking-[0.2em] text-on-dark-muted mb-4">
+            {HOME_HERO_COPY.eyebrow}
           </p>
-          <div className="flex flex-wrap gap-4">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6">
+            {HOME_HERO_COPY.headline}
+          </h1>
+          <p className="text-lg md:text-xl text-on-dark-muted mb-8 max-w-xl">
+            {HOME_HERO_COPY.subheadline}
+          </p>
+          <div className="flex flex-wrap gap-3 sm:gap-4">
             <Link
               href="/products"
-              className="btn btn-accent text-base px-6 py-3"
+              className="btn btn-accent text-base min-h-11 px-6 py-3 inline-flex items-center"
             >
               <ShoppingBag className="w-5 h-5 mr-2" />
-              Shop the Collection
+              {HOME_HERO_COPY.primaryCta}
             </Link>
             <Link
-              href="/about"
-              className="btn btn-secondary-on-dark text-base px-6 py-3"
+              href="/products"
+              className="btn btn-secondary-on-dark text-base min-h-11 px-6 py-3 inline-flex items-center"
             >
-              Our Story
+              {HOME_HERO_COPY.secondaryCta}
             </Link>
           </div>
         </div>
@@ -190,6 +191,19 @@ export default async function HomePage() {
         fallback={<DefaultHomeHero company={company} />}
       />
 
+      <section className="py-10 md:py-12 bg-surface-raised/80 border-b border-border-default/40">
+        <div className="container-wide">
+          <div className="trust-badges-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {HOME_TRUST_STRIP.map((item) => (
+              <div key={item.title} className="trust-badge-card card p-5 md:p-6 h-full">
+                <h3 className="font-semibold font-heading text-text mb-2">{item.title}</h3>
+                <p className="text-sm text-text-muted leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {featuredProducts.length > 0 ? (
         <section className="py-16 bg-bg">
           <div className="container-wide">
@@ -220,7 +234,9 @@ export default async function HomePage() {
             <div className="section-header">
               <div>
                 <h2 className="section-title">{shelf.name}</h2>
-                <p className="text-text-muted mt-1">Products in this category</p>
+                <p className="text-text-muted mt-1">
+                  {categoryIntroCopy(shelf.name, shelf.slug) ?? 'Products in this category'}
+                </p>
               </div>
               <Link href={categoryViewAllHref(shelf.slug)} className="btn btn-secondary">
                 <Package className="w-4 h-4 mr-2" />

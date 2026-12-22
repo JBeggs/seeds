@@ -5,6 +5,7 @@ import { Clock, Sparkles, Heart, Leaf, TrendingUp, Zap, Package } from 'lucide-r
 import { getCompany } from '@/lib/company'
 import { unwrapEcommerceProductList } from '@/lib/ecommerce-list'
 import PageHero from '@/components/hero/PageHero'
+import { ABOUT_COPY } from '@/lib/storefront-copy'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,7 +57,7 @@ export default async function AboutPage() {
               Our Story
             </h1>
             <p className="text-xl text-on-dark-muted">
-              Honest varieties, clear pack sizes, and growing notes you can trust — season by season.
+              Seed packs for South African gardens — delivered nationwide with collection in Broederstroom.
             </p>
           </div>
         </div>
@@ -69,16 +70,7 @@ export default async function AboutPage() {
               <div className="article-content" dangerouslySetInnerHTML={{ __html: aboutArticle.content }} />
             ) : (
               <div className="prose prose-lg max-w-none">
-                <p className="text-lg text-text-light leading-relaxed mb-6">
-                  {companyName} brings together vegetables, herbs, flowers, and regional favourites for home
-                  gardeners, market plots, and seed savers. Listings stay tied to live catalog data so pack
-                  sizes, tags (heirloom, open-pollinated, hybrid), and compliance notes come from the
-                  retailer — not hardcoded theme copy.
-                </p>
-                <p className="text-lg text-text-light leading-relaxed">
-                  When sowing windows or import notices apply, they should appear from product attributes or
-                  site settings for your region, so you always see what the business intends to publish.
-                </p>
+                <p className="text-lg text-text-light leading-relaxed">{ABOUT_COPY}</p>
               </div>
             )}
           </div>
@@ -92,23 +84,23 @@ export default async function AboutPage() {
             </h2>
             <div className="space-y-6 text-text-light leading-relaxed">
               <p className="text-lg">
-                We focus on small packets for balconies and backyards, bulk lines for rows and cover crops,
-                and heritage varieties for people who save seed. Assortments and shelves are configured per
-                store — not locked to a single taxonomy in this template.
+                Whether you are sowing on a balcony, filling raised beds, or planning rows for market,
+                Seeds offers clear pack sizes across flowers, herbs, vegetables, grasses, shrubs, succulents,
+                trees and vines — including indigenous South African favourites.
               </p>
               <div className="grid md:grid-cols-2 gap-6 my-8">
                 <div className="card-vintage p-6 border-l-4 border-vintage-primary">
-                  <h3 className="font-semibold text-text mb-2">Catalogue clarity</h3>
+                  <h3 className="font-semibold text-text mb-2">Honest listings</h3>
                   <p className="text-text-muted text-sm">
-                    Germination or testing dates show when the API provides them; otherwise those fields stay
-                    hidden so we don&apos;t promise data we don&apos;t have.
+                    Every pack shows what you receive. Growing notes and variety details stay with the product
+                    listing so you know what you are planting.
                   </p>
                 </div>
                 <div className="card p-6 border-l-4 border-modern-primary">
-                  <h3 className="font-semibold text-text mb-2">Regional copy</h3>
+                  <h3 className="font-semibold text-text mb-2">Nationwide delivery</h3>
                   <p className="text-text-muted text-sm">
-                    Phyto, import, or DAFF-facing notes belong in django-crm <code className="text-xs">SiteSetting</code>{' '}
-                    keys — never as literals baked into JSX.
+                    Courier delivery is included in the price on every seed pack. Collection in Broederstroom
+                    can be arranged by WhatsApp when that suits you better.
                   </p>
                 </div>
               </div>
@@ -120,19 +112,18 @@ export default async function AboutPage() {
           <div className="container-narrow">
             <h2 className="text-2xl md:text-3xl font-bold font-playfair text-text mb-6 flex items-center gap-3">
               <Zap className="w-8 h-8 text-vintage-primary" />
-              How the storefront works
+              How to shop with Seeds
             </h2>
             <div className="space-y-6 text-text-light leading-relaxed">
               <p className="text-lg">
-                The business owner maintains products, images, shelves, and policies through admin tools tied
-                to django-crm. Shoppers always see merged company +{' '}
-                <code className="text-sm bg-black/5 px-1 rounded">SiteSetting</code> data — one codebase serves
-                any seed tenant slug.
+                Browse by category or shop the full catalogue, add packs to your cart, and check out securely
+                online with Yoco. Delivery is included in the listed price; we ship seed orders by courier
+                anywhere in South Africa.
               </p>
               <p className="text-text-light">
-                Articles and page heroes hydrate from the news API; shipping and checkout honour the same
-                courier rules as sibling templates (<code className="text-sm">isCourierGuyCartItem</code>) so
-                first-party carts still get live quotes.
+                Prefer to collect? WhatsApp us to arrange a time at 6 Paddle Power Rd, Broederstroom, near
+                Hartbeespoort and Brits. Questions about varieties or an existing order are welcome by email
+                or WhatsApp at any stage.
               </p>
             </div>
           </div>

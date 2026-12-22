@@ -17,7 +17,7 @@ Open [http://localhost:3008](http://localhost:3008).
 
 - **`NEXT_PUBLIC_COMPANY_SLUG`** — tenant for `X-Company-Slug` (see django-crm `/admin/setup`).
 - **`NEXT_PUBLIC_API_URL`** — django-crm API base (e.g. `http://localhost:8000/api`).
-- **`NEXT_PUBLIC_SITE_URL`** — canonical URL for Open Graph (optional on Vercel; `VERCEL_URL` is used as fallback).
+- **`NEXT_PUBLIC_SITE_URL`** — canonical URL for Open Graph and payment return URLs (defaults to `https://seeds-iota.vercel.app` when unset; preview `VERCEL_URL` is not used).
 
 Themes: `data-theme` values **`heirloom`** (Greenhouse, default), **`botanical`** (Earthbed), **`modern-garden`** (Moonflower). Cookie / `localStorage` key: **`site_theme`**.
 

@@ -17,6 +17,7 @@ import { ensureAbsoluteImageUrl } from './image-utils'
 import { FALLBACK_COMPANY, companyMonogram, type Company } from './company-shared'
 import { getSiteSettingsMap } from './site-settings'
 import { resolvePublicContactEmail } from './platform-contact-email'
+import { normalizePublicContact } from './contact-normalization'
 
 export { FALLBACK_COMPANY, companyMonogram }
 export type { Company }
@@ -42,6 +43,11 @@ async function fetchCompanyUncached(): Promise<Company> {
   try {
     const map = await getSiteSettingsMap()
 
+    const rawContact = {
+      email: resolvePublicContactEmail(coerceString(map.contact_email), map),
+      phone: coerceString(map.contact_phone),
+      address: coerceString(map.contact_address),
+    }
     const company: Company = {
       name: coerceString(map.site_name) || FALLBACK_COMPANY.name,
       tagline: coerceString(map.site_tagline),
@@ -50,11 +56,7 @@ async function fetchCompanyUncached(): Promise<Company> {
       heroImageUrl: normaliseImageUrl(map.hero_image ?? map.site_hero),
       ogImageUrl: normaliseImageUrl(map.og_image ?? map.site_og_image),
       brandColor: coerceString(map.brand_color) || null,
-      contact: {
-        email: resolvePublicContactEmail(coerceString(map.contact_email), map),
-        phone: coerceString(map.contact_phone),
-        address: coerceString(map.contact_address),
-      },
+      contact: normalizePublicContact(rawContact),
       social: {
         facebook: coerceString(map.social_facebook),
         twitter: coerceString(map.social_twitter),

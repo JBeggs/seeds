@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react'
 import { companyMonogram, type Company } from '@/lib/company-shared'
+import { STOREFRONT_BRAND_NAME, STOREFRONT_CONTACT, STOREFRONT_FOOTER } from '@/lib/storefront-copy'
 import SafeImage from '@/components/media/SafeImage'
 import ThemeToggle from '@/components/theme/ThemeToggle'
 
@@ -13,7 +14,7 @@ interface FooterClientProps {
 
 export default function FooterClient({ company, menuItems }: FooterClientProps) {
   const monogram = companyMonogram(company.name)
-  const { contact, social } = company
+  const { social } = company
 
   return (
     <footer className="bg-primary text-[rgb(var(--color-text-inverse))]">
@@ -30,9 +31,9 @@ export default function FooterClient({ company, menuItems }: FooterClientProps) 
                 enforceAspect
                 className="h-10 w-10 rounded-md overflow-hidden flex-shrink-0"
               />
-              <span className="font-bold font-heading text-lg">{company.name}</span>
+              <span className="font-bold font-heading text-lg">{STOREFRONT_BRAND_NAME}</span>
             </div>
-            <p className="opacity-90 mb-4">{company.description}</p>
+            <p className="opacity-90 mb-4">{STOREFRONT_FOOTER.tagline}</p>
             <div className="flex space-x-4">
               {social.facebook && (
                 <a
@@ -121,33 +122,30 @@ export default function FooterClient({ company, menuItems }: FooterClientProps) 
 
           <div>
             <h3 className="font-semibold font-heading text-lg mb-4">Contact</h3>
-            <div className="space-y-3">
-              {contact.address && (
-                <div className="flex items-start space-x-2">
-                  <MapPin className="w-4 h-4 opacity-80 mt-0.5" />
-                  <span className="opacity-90 text-sm">{contact.address}</span>
-                </div>
-              )}
-              {contact.phone && (
-                <div className="flex items-center space-x-2">
-                  <Phone className="w-4 h-4 opacity-80" />
-                  <span className="opacity-90">{contact.phone}</span>
-                </div>
-              )}
-              {contact.email && (
-                <div className="flex items-center space-x-2">
-                  <Mail className="w-4 h-4 opacity-80" />
-                  <span className="opacity-90">{contact.email}</span>
-                </div>
-              )}
+            <div className="space-y-3 text-sm">
+              <div className="flex items-center space-x-2">
+                <Mail className="w-4 h-4 opacity-80 flex-shrink-0" />
+                <a
+                  href={`mailto:${STOREFRONT_CONTACT.email}`}
+                  className="opacity-90 hover:opacity-100 hover:text-accent transition break-all"
+                >
+                  {STOREFRONT_CONTACT.email}
+                </a>
+              </div>
+              <div className="flex items-start space-x-2">
+                <Phone className="w-4 h-4 opacity-80 mt-0.5 flex-shrink-0" />
+                <span className="opacity-90">
+                  {STOREFRONT_CONTACT.phoneFooter}
+                </span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <MapPin className="w-4 h-4 opacity-80 mt-0.5 flex-shrink-0" />
+                <span className="opacity-90">{STOREFRONT_CONTACT.collectionAddress}</span>
+              </div>
             </div>
             <div className="mt-6">
               <h4 className="font-semibold text-sm mb-2">Secure Payments</h4>
-              <p className="opacity-80 text-sm">
-                {company.paymentProviderDisplayName
-                  ? `Payments processed with ${company.paymentProviderDisplayName}`
-                  : 'Secure checkout via your configured payment provider'}
-              </p>
+              <p className="opacity-80 text-sm">{STOREFRONT_FOOTER.paymentsLine}</p>
             </div>
           </div>
         </div>
@@ -163,9 +161,7 @@ export default function FooterClient({ company, menuItems }: FooterClientProps) 
         {/* Bottom bar */}
         <div className="py-6 border-t border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="opacity-80 text-sm">
-              © {new Date().getFullYear()} {company.name}. All rights reserved.
-            </p>
+            <p className="opacity-80 text-sm">{STOREFRONT_FOOTER.copyright}</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="/privacy" className="opacity-80 hover:opacity-100 hover:text-accent text-sm transition">
                 Privacy Policy

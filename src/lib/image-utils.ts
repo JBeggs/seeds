@@ -5,6 +5,7 @@
  */
 
 import { proxyMediaUrl } from '@/lib/media-proxy'
+import { resolvePublicSiteUrl } from '@/lib/site-url'
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://3pillars.pythonanywhere.com/api'
 
@@ -293,10 +294,6 @@ export function getArticleOpenGraphImageUrls(
   if (raw) {
     return [ensureAbsoluteImageUrl(raw)]
   }
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')
-  if (site) {
-    return [`${site}${ARTICLE_IMAGE_PLACEHOLDER}`]
-  }
-  return []
+  return [`${resolvePublicSiteUrl()}${ARTICLE_IMAGE_PLACEHOLDER}`]
 }
 

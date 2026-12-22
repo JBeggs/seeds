@@ -6,6 +6,8 @@
  * server-only).
  */
 
+import { STOREFRONT_BRAND_NAME, STOREFRONT_CONTACT, STOREFRONT_FOOTER } from './storefront-copy'
+
 export interface Company {
   name: string
   tagline: string
@@ -39,17 +41,22 @@ export interface Company {
  * never shows a generic "Your Store" placeholder.
  */
 export const FALLBACK_COMPANY: Company = {
-  name: 'Your Store',
+  name: STOREFRONT_BRAND_NAME,
   tagline: '',
-  description: 'Discover our collection.',
+  description: STOREFRONT_FOOTER.tagline,
   logoUrl: null,
   heroImageUrl: null,
   ogImageUrl: null,
   brandColor: null,
-  contact: { email: '', phone: '', address: '' },
-  social: { facebook: '', twitter: '', instagram: '', whatsapp: '' },
+  contact: {
+    email: STOREFRONT_CONTACT.email,
+    phone: STOREFRONT_CONTACT.phoneFooter,
+    address: STOREFRONT_CONTACT.collectionAddress,
+  },
+  social: { facebook: '', twitter: '', instagram: '', whatsapp: STOREFRONT_CONTACT.phoneE164 },
   currency: 'ZAR',
   localeTag: 'en-ZA',
+  paymentProviderDisplayName: 'Yoco',
 }
 
 /** Two-letter monogram derived from a company name (for favicons, placeholders). */
